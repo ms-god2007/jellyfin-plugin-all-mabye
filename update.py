@@ -73,7 +73,7 @@ def main():
         out.append(f"| [{r['full_name']}]({r['html_url']}) | {r['stargazers_count']} | {pushed}{note} | {cell(r['description'])} |")
     if failed:
         out += ["", "## Sources that could not be read", ""] + [f"- {u}" for u in failed]
-    with open("PLUGINS.md", "w", encoding="utf-8") as f:
+    with open("README.md", "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
 
 if __name__ == "__main__":
