@@ -70,7 +70,7 @@ def main():
     for r in found:
         pushed = (r["pushed_at"] or "")[:10]
         note = " (archived)" if r["archived"] else " (stale)" if pushed < cutoff else ""
-        out.append(f"| [{r['full_name']}]({r['html_url']}) | {r['stargazers_count']} | {pushed}{note} | {cell(r['description'])} |")
+        out.append(f"| [{r['full_name']}]({r['html_url']}) | {pushed}{note} | {cell(r['description'])} |")
     if failed:
         out += ["", "## Sources that could not be read", ""] + [f"- {u}" for u in failed]
     with open("README.md", "w", encoding="utf-8") as f:
